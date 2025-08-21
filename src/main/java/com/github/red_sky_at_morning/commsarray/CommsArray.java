@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.github.red_sky_at_morning.commsarray.command.ContactsCommand;
-import com.github.red_sky_at_morning.commsarray.command.ShoutingWhisperCommand;
 import com.github.red_sky_at_morning.commsarray.component.CommTracker;
 import com.github.red_sky_at_morning.commsarray.config.CommsArrayConfig;
 import com.github.red_sky_at_morning.commsarray.events.ServerChatListener;

@@ -65,7 +65,7 @@ public class CommTracker implements NodeTrackerComponent {
 
     @Override
     public void broadcast(SignedMessage message) {
-        MutableText name = MutableText.of(Text.of("<" + this.self.getName().getString() + "> ").getContent());
+        MutableText name = MutableText.of(Text.of("<" + this.self.getDisplayName().getString() + "> ").getContent());
         Text formattedMessage = Placeholders.parseText(message.getContent(), PlaceholderContext.of(this.self));
         Text finalMessage = name.append(formattedMessage);
         MinecraftServer server = self.getServer();

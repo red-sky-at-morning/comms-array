@@ -55,14 +55,14 @@ public abstract class PlayerEntityMixin extends PlayerEntity {
             if (commTracker.getKnown().contains(player.getUuid()) || player.getUuid().equals(this.getUuid())) {
                 continue;
             }
-            LOGGER.info("Players {} and {} discovered each other!", this.getName().getString(), player.getName().getString());
+            LOGGER.info("Players {} and {} discovered each other!", this.getDisplayName().getString(), player.getDisplayName().getString());
             NodeTrackerComponent otherTracker = CommTracker.COMM_TRACKER.get(player);
             commTracker.learn(player.getUuid());
             otherTracker.learn(this.getUuid());
             this.sendMessage(LocalizedMessage.builder("info.commsarray.discoverplayer")
-                    .addPlaceholder("playername", player.getName()).build());
+                    .addPlaceholder("playername", player.getDisplayName()).build());
             player.sendMessage(LocalizedMessage.builder("info.commsarray.discoverplayer")
-                    .addPlaceholder("playername", this.getName()).build());
+                    .addPlaceholder("playername", this.getDisplayName()).build());
         }
     }
 }

@@ -14,27 +14,25 @@ import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
-
 import static com.github.red_sky_at_morning.commsarray.CommsArray.LOGGER;
 
 public class ContactsCommand {
     private static int get(CommandContext<ServerCommandSource> ctx, ServerPlayerEntity player, boolean isSelf) {
         ArrayList<UUID> contacts = CommTracker.COMM_TRACKER.get(player).getKnown();
-        LOGGER.info("Contacts for {}: {}", player.getName().getString(), contacts.toString());
+        LOGGER.info("Contacts for {}: {}", player.getDisplayName().getString(), contacts.toString());
         if (contacts.size() == 0) {
-            MutableText noneText = isSelf ? LocalizedMessage.localized("command.commsarray.contacts.none.self") : LocalizedMessage.builder("command.commsarray.contacts.none").addPlaceholder("playername", player.getName()).build();
+            MutableText noneText = isSelf ? LocalizedMessage.localized("command.commsarray.contacts.none.self") : LocalizedMessage.builder("command.commsarray.contacts.none").addPlaceholder("playername", player.getDisplayName()).build();
             ctx.getSource().sendFeedback(() -> noneText, false);
             return 0;
         }
-        MutableText contactsHeader = isSelf ? LocalizedMessage.localized("command.commsarray.contacts.list.self") : LocalizedMessage.builder("command.commsarray.contacts.list").addPlaceholder("playername", player.getName()).build();
+        MutableText contactsHeader = isSelf ? LocalizedMessage.localized("command.commsarray.contacts.list.self") : LocalizedMessage.builder("command.commsarray.contacts.list").addPlaceholder("playername", player.getDisplayName()).build();
         ctx.getSource().sendFeedback(() -> (contactsHeader), false);
         AtomicInteger unknown = new AtomicInteger();
         for (UUID contact : contacts) {
             ServerPlayerEntity serverPlayer = ctx.getSource().getServer().getPlayerManager().getPlayer(contact);
             // ctx.getSource().sendFeedback(() -> Text.literal("\n"), false);
             if (!(serverPlayer == null)) {
-                ctx.getSource().sendFeedback(() -> serverPlayer.getName(), false);
+                ctx.getSource().sendFeedback(() -> serverPlayer.getDisplayName(), false);
             } else {
                 unknown.addAndGet(1);
             }
@@ -61,7 +59,7 @@ public class ContactsCommand {
     //         // case 1: {
     //         //     List<User> factionMates = FabricFactionsCompat.getFactionMates(ctx.getSource().getPlayer().getUuid());
     //         //     if (!factionMates.contains(FabricFactionsCompat.getUser(shareTo.getUuid()))) {
-    //         //         ctx.getSource().sendFeedback(() -> LocalizedMessage.builder("command.commsarray.share.faction.fail").addPlaceholder("playername", shareTo.getName()).build(), false);
+    //         //         ctx.getSource().sendFeedback(() -> LocalizedMessage.builder("command.commsarray.share.faction.fail").addPlaceholder("playername", shareTo.getDisplayName()).build(), false);
     //         //         return 0;
     //         //     }
     //         //     add(ctx, player, shareTo);
@@ -107,7 +105,7 @@ public class ContactsCommand {
     @SuppressWarnings("unused")
     private static int test(CommandContext<ServerCommandSource> ctx) {
         ServerPlayerEntity player = ctx.getSource().getPlayer();
-        ctx.getSource().sendFeedback(() -> Text.literal(player.getNameForScoreboard()), false);
+        ctx.getSource().sendFeedback(() -> player.getDisplayName(), false);
         return 1;
     }
 
