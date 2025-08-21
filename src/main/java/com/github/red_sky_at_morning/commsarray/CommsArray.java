@@ -32,7 +32,7 @@ public class CommsArray implements ModInitializer{
         
         // Commands
         ContactsCommand.init();
-        ShoutingWhisperCommand.init();
+        // ShoutingWhisperCommand.init();
 
         // Events
         ServerChatListener.init();
