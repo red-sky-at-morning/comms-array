@@ -1,0 +1,20 @@
+{
+    "command.commsarray.test": "<rainbow>Messages have been reloaded in ${time}ms!",
+    "command.commsarray.secret.killdante": "<c:#781414>You feel an ancient malevolence bubbling from deep underground...",
+    
+    "command.commsarray.contacts.list.self": "Your contacts are:",
+    "command.commsarray.contacts.none.self": "You are sad and small and old.",
+
+    "command.commsarray.contacts.list": "${playername}'s contacts are:",
+    "command.commsarray.contacts.none": "${playername} is playing a rogue.",
+
+    "command.commsarray.contacts.list.unknown": "...and ${num} others.",
+
+    "command.commsarray.contacts.added": "Added ${player1} to ${player2}'s contacts.",
+    "command.commsarray.contacts.removed": "Removed ${player1} from ${player2}'s contacts.",
+
+    "command.commsarray.share.faction.fail": "Could not share contact with ${playername}, as you are not in the same faction",
+    "command.commsarray.share.faction.disabled": "Sharing contacts is disabled on this server.",
+
+    "info.commsarray.discoverplayer": "Learned ${playername}'s contact! Say hi!"
+}

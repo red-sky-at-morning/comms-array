@@ -1,0 +1,5 @@
+- automatic player contact information
+- factions compat
+    - share command
+    - keep faction chats
+- config ?

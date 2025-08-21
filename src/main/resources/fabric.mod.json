@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "comms-array",
+	"version": "${version}",
+	"name": "Comms Array Uplink",
+	"description": "Restricts the chat so you can only talk to people you've met in-game.",
+	"authors": [
+		"red-sky-at-morning"
+	],
+	"contact": {
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "GNU GPLv3 ",
+	"icon": "assets/comms-array/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.github.red_sky_at_morning.commsarray.CommsArray"
+		],
+        "cardinal-components": [
+            "com.github.red_sky_at_morning.commsarray.component.ComponentImpl"
+        ]
+	},
+	"mixins": [
+		"comms-array.mixins.json"
+	],
+    "custom": {
+        "cardinal-components": [
+            "comms-array:comm_tracker"
+        ]
+    },
+	"depends": {
+		"fabricloader": ">=0.16.14",
+		"minecraft": "~1.21.8",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

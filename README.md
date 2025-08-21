@@ -1,0 +1,1 @@
+# COMMS ARRAY: A serverside mod for restricting chat to only people you've met.
